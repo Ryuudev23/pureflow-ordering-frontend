@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log In - PureFlow Premium Hydration</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a class="logo" href="index.html">
+            <img src="logo.png" alt="PureFlow Logo" style="height: 100px; margin-left: 0.5rem;">
+            </a>
+            <nav>
+                <a href="home.html" class="nav-link">Home</a>
+                <a href="products.html" class="nav-link">Products</a>
+                <a href="about.html" class="nav-link">About</a>
+            </nav>
+            <div class="header-actions">
+                <div class="cart-icon" onclick="toggleCart()">
+                    🛒
+                    <span class="cart-badge" id="cart-badge" style="display: none;">0</span>
+                </div>
+                <button class="btn btn-outline btn-sm" onclick="window.location.href='login.html'">Log In</button>
+                <button class="btn btn-primary btn-sm" onclick="window.location.href='register.html'">Register</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div id="login" class="page active">
+            <div class="form-container">
+                <div class="form-card">
+                    <h2 class="form-title">Welcome Back</h2>
+                    <p class="form-subtitle">Enter your details to access your account</p>
+                    <form onsubmit="handleLogin(event)">
+                        <div class="form-group">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-input" placeholder="you@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Password</label>
+                            <input type="password" class="form-input" placeholder="••••••••" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Sign In →</button>
+                        <div style="text-align: center; margin-top: 1.5rem;">
+                            Don't have an account?
+                            <button type="button" class="link-btn" onclick="window.location.href='register.html'">Sign up</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="cart-close" onclick="toggleCart()">✕</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <div class="cart-empty">Your cart is empty</div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Subtotal:</span>
+                <span id="cart-subtotal">₱0</span>
+            </div>
+            <div class="cart-actions">
+                <button class="btn btn-outline btn-sm" onclick="toggleCart()">Continue Shopping</button>
+                <button class="btn btn-primary btn-sm" onclick="window.location.href='checkout.html'">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-overlay" onclick="closeModal()">
+        <div class="modal" onclick="event.stopPropagation()">
+            <div class="modal-icon" id="modal-icon">🎉</div>
+            <h2 id="modal-title">Success!</h2>
+            <p id="modal-message">Your action was completed successfully.</p>
+            <div class="modal-actions">
+                <button class="btn btn-primary" onclick="closeModal()">Continue</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

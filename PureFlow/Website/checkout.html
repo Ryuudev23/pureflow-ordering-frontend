@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - PureFlow Premium Hydration</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a class="logo" href="index.html">
+            <img src="logo.png" alt="PureFlow Logo" style="height: 100px; margin-left: 0.5rem;">
+            </a>
+            <nav>
+                <a href="home.html" class="nav-link">Home</a>
+                <a href="products.html" class="nav-link">Products</a>
+                <a href="about.html" class="nav-link">About</a>
+            </nav>
+            <div class="header-actions">
+                <div class="cart-icon" onclick="toggleCart()">
+                    🛒
+                    <span class="cart-badge" id="cart-badge" style="display: none;">0</span>
+                </div>
+                <button class="btn btn-outline btn-sm" onclick="window.location.href='login.html'">Log In</button>
+                <button class="btn btn-primary btn-sm" onclick="window.location.href='register.html'">Register</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div id="checkout" class="page active">
+            <div class="checkout-container">
+                <h2 class="section-title">Checkout</h2>
+                <div class="checkout-grid">
+                    <div>
+                        <div class="checkout-form-section">
+                            <h3 style="font-weight: 700; margin-bottom: 1.5rem;">Shipping Address</h3>
+                            <form onsubmit="handleCheckout(event)">
+                                <div class="form-group">
+                                    <label class="form-label">Full Name</label>
+                                    <input type="text" class="form-input" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Email</label>
+                                    <input type="email" class="form-input" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Address</label>
+                                    <input type="text" class="form-input" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">City</label>
+                                    <input type="text" class="form-input" required>
+                                </div>
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                                    <div class="form-group">
+                                        <label class="form-label">State</label>
+                                        <input type="text" class="form-input" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">ZIP Code</label>
+                                        <input type="text" class="form-input" required>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1.5rem;">Complete Purchase →</button>
+                            </form>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="checkout-summary">
+                            <h3 class="summary-title">Order Summary</h3>
+                            <div id="checkout-items"></div>
+                            <div class="summary-divider"></div>
+                            <div class="summary-total">
+                                <span>Total:</span>
+                                <span id="checkout-total">₱0</span>
+                            </div>
+                            <div style="font-size: 0.9rem; color: var(--text-light); line-height: 1.6;">
+                                ✓ Free shipping on orders above ₱500<br>
+                                ✓ 100% Money-back guarantee<br>
+                                ✓ Delivery within 24 hours
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="cart-close" onclick="toggleCart()">✕</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <div class="cart-empty">Your cart is empty</div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Subtotal:</span>
+                <span id="cart-subtotal">₱0</span>
+            </div>
+            <div class="cart-actions">
+                <button class="btn btn-outline btn-sm" onclick="toggleCart()">Continue Shopping</button>
+                <button class="btn btn-primary btn-sm" onclick="proceedToCheckout()">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-overlay" onclick="closeModal()">
+        <div class="modal" onclick="event.stopPropagation()">
+            <div class="modal-icon" id="modal-icon">🎉</div>
+            <h2 id="modal-title">Success!</h2>
+            <p id="modal-message">Your action was completed successfully.</p>
+            <div class="modal-actions">
+                <button class="btn btn-primary" onclick="closeModal()">Continue</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
